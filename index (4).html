@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WALK-PET</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="screen on" id="s-home">
+  <header class="home-nav">
+    <img src="img.png.png" alt="WALK-PET" class="logo-top">
+    <div class="home-actions">
+      <button class="btn-ghost" onclick="iniciarFlujo('login')">Iniciar sesión</button>
+      <button class="btn-solid" onclick="iniciarFlujo('reg')">Registrarse</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Un paseo seguro para tu mascota, a pocas cuadras de casa</h1>
+    <p>WALK-PET conecta a dueños de mascotas con paseadores cercanos.</p>
+    <p>Mira quién está disponible, qué razas pasea y solicita el paseo en un toque.</p>
+    <button class="btn-solid big" onclick="iniciarFlujo('reg')">Crear cuenta gratis</button>
+  </div>
+
+  <div class="info-grid">
+    <article class="info">
+      <h2>Para dueños de mascotas</h2>
+      <p>Encuentra paseadores cerca de ti, revisa su calificación, horario y las razas que manejan, y solicita el paseo cuando lo necesites.</p>
+    </article>
+    <article class="info">
+      <h2>Para paseadores</h2>
+      <p>Consulta las mascotas que esperan un paseo en tu zona, mira su raza, tamaño y distancia, y acepta los paseos que te convengan.</p>
+    </article>
+    <article class="info">
+      <h2>Todo en un solo lugar</h2>
+      <p>Ve quién está disponible cerca de ti, con su distancia, y elige en segundos. Así los paseos son más rápidos y los desplazamientos más cortos.</p>
+    </article>
+  </div>
+</section>
+
+<section class="screen" id="s-login">
+  <form class="form-box" autocomplete="off" onsubmit="login(event)">
+    <h2>Iniciar sesión</h2>
+
+    <label for="l-email">Correo</label>
+    <input id="l-email" type="email" autocomplete="off" required>
+
+    <label for="l-pass">Contraseña</label>
+    <input id="l-pass" type="password" autocomplete="new-password" required>
+
+    <label for="l-rol">Soy</label>
+    <select id="l-rol">
+      <option value="client">Dueño de mascota</option>
+      <option value="walker">Paseador</option>
+    </select>
+
+    <p class="err" id="l-err" role="alert"></p>
+    <button class="btn-solid full" type="submit">Entrar</button>
+
+    <button class="link" type="button" onclick="mostrar('s-reg')">¿No tienes cuenta? Regístrate</button>
+    <button class="link" type="button" onclick="mostrar('s-home')">← Volver al inicio</button>
+  </form>
+</section>
+
+<section class="screen" id="s-reg">
+  <form class="form-box" autocomplete="off" onsubmit="registrar(event)">
+    <h2>Crear cuenta</h2>
+
+    <label for="r-rol">Soy</label>
+    <select id="r-rol" onchange="cambiarRol()">
+      <option value="client">Dueño de mascota</option>
+      <option value="walker">Paseador</option>
+    </select>
+
+    <h3 class="sub">Datos personales</h3>
+
+    <label for="r-nombre">Nombre</label>
+    <input id="r-nombre" type="text" autocomplete="off" required>
+
+    <label for="r-apellidos">Apellidos</label>
+    <input id="r-apellidos" type="text" autocomplete="off" required>
+
+    <label for="r-tel">Teléfono</label>
+    <input id="r-tel" type="tel" autocomplete="off" required>
+
+    <label for="r-email">Correo</label>
+    <input id="r-email" type="email" autocomplete="off" required>
+
+    <label for="r-pass">Contraseña (mínimo 6 caracteres)</label>
+    <input id="r-pass" type="password" autocomplete="new-password" minlength="6" required>
+
+        <fieldset id="f-client">
+      <h3 class="sub">🐕 Datos de tu mascota</h3>
+
+      <label for="r-mnombre">Nombre de la mascota</label>
+      <input id="r-mnombre" type="text" required>
+
+      <label for="r-raza">Raza</label>
+      <input id="r-raza" type="text" required>
+
+      <label for="r-edad">Edad (años)</label>
+      <input id="r-edad" type="number" min="0" max="40" required>
+
+      <label for="r-notas">Notas sobre tu mascota (opcional)</label>
+      <textarea id="r-notas" rows="3" placeholder="Salud, comportamiento, cuidados..."></textarea>
+    </fieldset>
+
+        <fieldset id="f-walker" hidden disabled>
+      <h3 class="sub">🚶 Experiencia</h3>
+
+      <label for="r-exp">¿Tienes experiencia paseando mascotas?</label>
+      <select id="r-exp" onchange="cambiarExp()">
+        <option value="no">No, sería mi primera vez</option>
+        <option value="si">Sí, ya he paseado</option>
+      </select>
+
+      <div id="exp-detalle" hidden>
+        <label for="r-exp-txt">Cuéntanos tu experiencia (años, razas, etc.)</label>
+        <input id="r-exp-txt" type="text" placeholder="Ej: 2 años, perros grandes">
+      </div>
+    </fieldset>
+
+    <p class="err" id="r-err" role="alert"></p>
+    <button class="btn-solid full" type="submit">Crear cuenta</button>
+
+    <button class="link" type="button" onclick="mostrar('s-login')">¿Ya tienes cuenta? Inicia sesión</button>
+    <button class="link" type="button" onclick="mostrar('s-home')">← Volver al inicio</button>
+  </form>
+</section>
+
+<section class="screen" id="s-app">
+  <header class="app-top">
+    <img src="img.png.png" alt="" class="logo-app">
+    <strong class="site-name">WALK-PET</strong>
+    <div class="app-user">
+      <span id="a-nombre" class="a-nombre"></span>
+      <span id="a-extra" class="a-extra"></span>
+    </div>
+    <button class="btn-ghost" onclick="salir()">Cerrar sesión</button>
+  </header>
+
+  <div class="cuadro-mapa"></div>
+
+  <section class="lista">
+    <div class="lista-h">
+      <h2 id="lista-t"></h2>
+      <span id="lista-n"></span>
+    </div>
+    <div id="tarjetas"></div>
+  </section>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
